@@ -1,6 +1,7 @@
 # -*- mode: python -*-
 
 import re
+from typing import NoReturn
 
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -65,6 +66,10 @@ class LocationField(serializers.Field):
         "invalid": 'invalid location: give an archive name or {{"archive", "key"}}',
         "does_not_exist": "no such archive '{value}'",
     }
+
+    def fail(self, key, **kwargs) -> NoReturn:
+        super().fail(key, **kwargs)
+        raise AssertionError("fail() always raises")  # pragma: no cover
 
     def to_internal_value(self, data) -> tuple[Archive, str | None]:
         if isinstance(data, str):

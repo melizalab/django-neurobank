@@ -1,5 +1,6 @@
 # -*- mode: python -*-
 import json
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -28,6 +29,11 @@ from nbank_registry import (
     serializers,
 )
 
+if TYPE_CHECKING:
+    _ListAPIView = generics.ListAPIView
+else:
+    _ListAPIView = object
+
 DOWNLOAD_ARCHIVE_NAME = "registry"
 # the most records the resource list streams from the database at a time
 STREAM_CHUNK_SIZE = 1000
@@ -53,12 +59,14 @@ def stream_jsonl(records) -> StreamingHttpResponse:
     )
 
 
-class StreamedListMixin:
+class StreamedListMixin(_ListAPIView):
     """For list views: paginated JSON by default, or every result in one response,
     streamed as line-delimited JSON, to a request that asks for
     `application/x-ndjson`. A stream needs a search parameter, so that a mistake
     doesn't send the whole table."""
 
+    # a FilterSet subclass, whose base_filters its metaclass adds
+    filterset_class: Any
     pagination_class = LinkHeaderPagination
     # the default renderer comes first, so only a request that asks gets the stream
     renderer_classes = (*api_settings.DEFAULT_RENDERER_CLASSES, JSONLRenderer)
@@ -362,6 +370,7 @@ class ResourceList(StreamedListMixin, generics.ListCreateAPIView):
         me = {}
         for param, v in self.request.GET.items():
             if param.startswith("metadata__"):
+                v = cast(str, v)
                 k = param
                 exclude = k.endswith("__neq")
                 if exclude:
@@ -482,7 +491,7 @@ class ResourceCheck(generics.GenericAPIView):
 
 
 # the status of each reason a resource can't be downloaded
-_download_status = {
+_download_status: dict[type[errors.NotAvailableForDownloadError], int] = {
     errors.MissingFileError: status.HTTP_404_NOT_FOUND,
     errors.NotAFileError: status.HTTP_404_NOT_FOUND,
     errors.NonDownloadableDtypeError: status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
