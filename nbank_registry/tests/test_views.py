@@ -480,17 +480,17 @@ class TestLocation:
             reverse("neurobank:location-list", args=[self.resource]),
             {"archive_name": self.archive.name},
         )
-        assert (
-            response.status_code == status.HTTP_400_BAD_REQUEST
-        ), "should not be able to add duplicate archive to resource locations"
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, (
+            "should not be able to add duplicate archive to resource locations"
+        )
 
     def test_can_delete_location(self, auth_client):
         response = auth_client.delete(
             reverse("neurobank:location", args=[self.resource.name, self.archive])
         )
-        assert (
-            response.status_code == status.HTTP_204_NO_CONTENT
-        ), "unable to delete a location"
+        assert response.status_code == status.HTTP_204_NO_CONTENT, (
+            "unable to delete a location"
+        )
 
         response = auth_client.get(
             reverse("neurobank:location-list", args=[self.resource])
@@ -507,9 +507,9 @@ class TestLocation:
             {"archive_name": new_archive.name},
             format="json",
         )
-        assert (
-            response.status_code == status.HTTP_201_CREATED
-        ), "unable to add location to resource"
+        assert response.status_code == status.HTTP_201_CREATED, (
+            "unable to add location to resource"
+        )
         assert self.resource.locations.count() == 2
 
     def test_post_location_without_archive_name_is_bad_request(self, auth_client):
@@ -1304,9 +1304,9 @@ class TestDownload:
         data = [json.loads(record) for record in response]
         assert len(data) == 1
         res_loc = data[0]["locations"]
-        assert (
-            {archive.name} == {loc["archive_name"] for loc in res_loc}
-        ), "bulk locations should omit registry when filtering by archive name or scheme"
+        assert {archive.name} == {loc["archive_name"] for loc in res_loc}, (
+            "bulk locations should omit registry when filtering by archive name or scheme"
+        )
 
     def test_nginx_header(self, client):
         url = reverse("neurobank:resource-download", args=[self.resource])

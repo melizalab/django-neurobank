@@ -104,7 +104,7 @@ def test_migration_leaves_a_taken_key_unset(keyed_locations):
 def test_migration_updates_in_batches(keyed_locations, monkeypatch):
     import importlib
 
-    locate, wav, plain, run = keyed_locations
+    locate, wav, _plain, run = keyed_locations
     migration = importlib.import_module(
         "nbank_registry.migrations.0014_location_keys_from_filenames"
     )

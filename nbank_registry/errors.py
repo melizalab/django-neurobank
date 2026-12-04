@@ -11,7 +11,7 @@ class MissingFileError(NotAvailableForDownloadError):
         self.path = path
 
     def __str__(self):
-        return f"Could not find resource '{self.resource}' in directory" f" {self.path}"
+        return f"Could not find resource '{self.resource}' in directory {self.path}"
 
 
 class NotAFileError(NotAvailableForDownloadError):
