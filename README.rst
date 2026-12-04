@@ -100,7 +100,7 @@ Installation
 7. Start the development server and point your browser to
    http://127.0.0.1:8000/neurobank/ to view records and inspect the API.
 
-When upgrading, read ``CHANGELOG.rst`` for the version: some releases add
+When upgrading, read ``CHANGELOG.md`` for the version: some releases add
 settings that have to be in place before migrating.
 
 Using the registry

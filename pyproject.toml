@@ -43,7 +43,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/melizalab/django-neurobank"
-Changelog = "https://github.com/melizalab/django-neurobank/blob/master/CHANGELOG.rst"
+Changelog = "https://github.com/melizalab/django-neurobank/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -93,7 +93,7 @@ exclude = ["*test*"]
 artifacts = ["README.rst"]
 
 [tool.hatch.build.targets.sdist]
-include = ["nbank_registry/**", "CHANGELOG.rst"]
+include = ["nbank_registry/**", "CHANGELOG.md"]
 
 [tool.ty.src]
 exclude = ["build", "attic"]
