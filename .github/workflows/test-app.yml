@@ -18,6 +18,8 @@ jobs:
         version: "latest"
     - name: Check code with ruff
       run: uv run --frozen ruff check .
+    - name: Check formatting with ruff
+      run: uv run --frozen ruff format --check .
     - name: Build package
       run: uv build
     - name: Check that the README renders on PyPI
