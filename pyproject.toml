@@ -66,11 +66,6 @@ addopts = "-v --no-migrations --cov=nbank_registry --cov-report=term-missing"
 testpaths = ["nbank_registry/tests"]
 env_files = [".env", ".test.env", "deploy.env"]
 
-[tool.black]
-line-length = 88
-target-version = ["py311"]
-include = '\.pyi?$'
-
 [tool.ruff]
 line-length = 88
 target-version = "py311"
@@ -100,5 +95,5 @@ artifacts = ["README.rst"]
 [tool.hatch.build.targets.sdist]
 include = ["nbank_registry/**", "CHANGELOG.rst"]
 
-[tool.ty.environment]
-python = ".venv"
+[tool.ty.src]
+exclude = ["build", "attic"]
