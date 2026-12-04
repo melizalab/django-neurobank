@@ -91,7 +91,6 @@ ignore = ["E221", "E501", "E701", "RUF012"]
 [tool.hatch.build]
 include = ["nbank_registry/**"]
 exclude = ["*test*"]
-artifacts = ["README.rst"]
 
 [tool.hatch.build.targets.sdist]
 include = ["nbank_registry/**", "CHANGELOG.md"]
